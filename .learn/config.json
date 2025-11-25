@@ -1,0 +1,102 @@
+{
+    "config": {
+        "port": 3000,
+        "os": "win32",
+        "editor": {
+            "mode": "preview",
+            "agent": "os",
+            "version": "5.0.343"
+        },
+        "dirPath": "./.learn",
+        "configPath": "learn.json",
+        "outputPath": ".learn/dist",
+        "publicPath": "/preview",
+        "publicUrl": "http://localhost:3000",
+        "contact": "https://github.com/learnpack/learnpack/issues/new",
+        "language": "auto",
+        "autoPlay": true,
+        "projectType": "tutorial",
+        "grading": "isolated",
+        "exercisesPath": "./",
+        "webpackTemplate": null,
+        "disableGrading": false,
+        "disabledActions": [],
+        "actions": [],
+        "entries": {
+            "html": "index.html",
+            "vanillajs": "index.js",
+            "react": "app.jsx",
+            "node": "app.js",
+            "python3": "app.py",
+            "java": "app.java"
+        },
+        "suggestions": {
+            "agent": null
+        },
+        "warnings": {},
+        "title": {
+            "us": "Installing DVWA on a Virtual Machine for SQL Injection Practice",
+            "es": "Instalación de DVWA en una Máquina Virtual para Prácticas de Inyección SQL"
+        },
+        "slug": "incident-report-management",
+        "description": {
+            "us": "Learn how to install DVWA on a virtual machine to practice and report SQL injection vulnerabilities according to ISO 27001 standards.",
+            "es": "Aprende a instalar DVWA en una máquina virtual para practicar y reportar vulnerabilidades de inyección SQL según las normas ISO 27001."
+        },
+        "preview": "https://github.com/breatheco-de//incident-report-management-exercise-project/blob/main/assets/preview-dvwa.jpg?raw=true",
+        "repository": "https://github.com/breatheco-de/incident-report-management-exercise-project",
+        "duration": 3,
+        "difficulty": "intermediate",
+        "bugsLink": "https://github.com/learnpack/learnpack/issues/new",
+        "technologies": [
+            "linux",
+            "cybersecurity",
+            "ciberseguridad",
+            "sql",
+            "sql-injection"
+        ],
+        "delivery": {
+            "instructions": {
+                "en": "Please upload your incident-report.pdf file to your GitHub repository and provide the link to your repository here",
+                "es": "Por favor sube tu archivo incident-report.pdf a tu repositorio de GitHub y proporciona el enlace a tu repositorio aquí"
+            }
+        },
+        "translations": []
+    },
+    "address": "http://localhost:3000",
+    "currentExercise": null,
+    "exercises": [
+        {
+            "position": 0,
+            "path": "assets",
+            "slug": "assets",
+            "translations": {},
+            "language": null,
+            "entry": null,
+            "title": "assets",
+            "graded": false,
+            "files": [
+                {
+                    "path": "assets/incident_ISO27001_report.pdf",
+                    "name": "incident_ISO27001_report.pdf",
+                    "hidden": true
+                },
+                {
+                    "path": "assets/incident_report_iso27001.pdf",
+                    "name": "incident_report_iso27001.pdf",
+                    "hidden": true
+                },
+                {
+                    "path": "assets/vulnerability.png",
+                    "name": "vulnerability.png",
+                    "hidden": true
+                }
+            ],
+            "done": false
+        }
+    ],
+    "bugsLink": null,
+    "videoSolutions": false,
+    "localhostOnly": false,
+    "session": 5510573129073203000
+}
