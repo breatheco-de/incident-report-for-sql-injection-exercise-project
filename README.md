@@ -1,134 +1,61 @@
-# ISO 27001 Compliant Incident Management Report
 <!-- hide -->
+# Deploying Apache Server and a WordPress site on Debian (LAMP)
 
-> By [@rosinni](https://github.com/rosinni) and [other contributors](https://github.com/4GeeksAcademy/deploying-wordpress-debian/graphs/contributors) at [4Geeks Academy](https://4geeksacademy.co/)
+> By [@arnaldoperez](https://github.com/arnaldoperez) and [other contributors](https://github.com/breatheco-de/installing-windows-on-virtual-machine/graphs/contributors) at [4Geeks Academy](https://4geeksacademy.co/)
 
+![last commit](https://img.shields.io/github/last-commit/4GeeksAcademy/deploying-wordpress-debian)
 [![build by developers](https://img.shields.io/badge/build_by-Developers-blue)](https://4geeks.com)
 [![build by developers](https://img.shields.io/twitter/follow/4geeksacademy?style=social&logo=twitter)](https://twitter.com/4geeksacademy)
 
-*Estas instrucciones están [disponibles en español](https://github.com/breatheco-de/incident-report-management-exercise-project/blob/main/README.es.md)*
+*Estas instrucciones [están disponibles en 🇪🇸 español](https://github.com/breatheco-de/deploying-wordpress-debian/blob/master/README.es.md) :es:*
+
+### Before you start...
+
+> We need you! These exercises are built and maintained in collaboration with contributors like yourself. If you find any bugs or misspellings, please contribute and/or report them.
 <!-- endhide -->
-
-<!-- hide -->
-
-### Before Starting...
-
-> We need you! These exercises are created and maintained in collaboration with people like you. If you find any errors or typos, please contribute and/or report them.
-
-<!-- endhide -->
-
-## 🌱 How to start this project?
-
-This exercise aims to teach students how to identify and report an SQL injection vulnerability using the Damn Vulnerable Web Application (DVWA). The report should be made according to ISO 27001 standards for information security incident management.
-
-### Requirements
-
-- VirtualBox installed on your computer.
-- A Debian virtual machine installed in VirtualBox. (We will use the machine previously configured in earlier classes).
-
-#### Benefits of Using a Virtual Machine
-
-- **Isolation:** Keeps the testing environment separate from your main operating system, protecting it from potential damage.
-- **Ease of Restoration:** You can create snapshots of your virtual machine and easily restore them if something goes wrong.
-- **Portability:** You can easily move and share the virtual machine with others.
 
 ## 📝 Instructions
 
-* Open this URL and fork the repository https://github.com/breatheco-de/incident-report-for-sql-injection-exercise-project
+In this project: 
 
- ![fork button](https://github.com/4GeeksAcademy/4GeeksAcademy/blob/master/site/src/static/fork_button.png?raw=true)
+- You will learn how to install and start an Apache server, which handles [30% of today's internet traffic](https://w3techs.com/technologies/details/ws-apache) and is among the top four most used servers in the world.
+- You will get familiar with deploying a WordPress website, [which is used by 42% of today's websites](https://kinsta.com/wordpress-market-share/#h-wordpress-market-share-is-wp-market-share-of-all-websites).
 
-A new repository will be created in your account.
+This setup is called [LAMP](https://en.wikipedia.org/wiki/LAMP_(software_bundle)), and it is the most popular stack on the internet today. You will be using this during several other cybersecurity projects. 
 
-* Clone the newly created repository into your localhost computer.
-* Once you have cloned successfully, follow the steps below carefully, one by one.
+With this work, you will understand how a web server works from the inside, and you will have a service to which you can do monitoring and security tests to reinforce the skills you will acquire throughout the course.
 
+<how-to-start>
 
-### Step 1: Verify the Virtual Machine Setup Before Starting
+## 🌱 How to start a project?
 
-- [ ] In the "Network" section, select "Bridge Adapter" so the VM is on the same network as your host.
-- [ ] Verify the correct installation of MySQL (MariaDB), Apache, and PHP (LAMP Stack).
-- [ ] Set the root password for MariaDB and configure the basic security.
+Clone this repository in your debian virtual machine ([how to clone this repository](https://4geeks.com/how-to/github-clone-repository)) and follow the steps below:
 
-### Step 2: Installing and Configuring DVWA
+1. Install LearnPack, the package manager for learning tutorials and the node compiler plugin for learnpack, make sure you also have node.js 14:
 
-- [ ] Download DVWA from the provided link:
-    ```sh
-    cd /var/www/html
-    sudo apt-get install wget unzip
-    sudo wget https://storage.googleapis.com/breathecode/virtualbox/DVWA.zip
-    sudo unzip DVWA.zip
-    sudo mv DVWA-master DVWA
-    ```
-
-- [ ] Configure DVWA
-Change to the DVWA directory and rename the configuration file
-```sh
-cd DVWA/config 
-sudo cp config.inc.php.dist config.inc.php
+```bash
+$ npm i @learnpack/learnpack -g
 ```
-- [ ] Edit the `config.inc.php` file to set the MariaDB credentials:
-```ssh
-sudo nano config.inc.php
+
+2. Start the tutorial/exercises by running the following command at the same level where your learn.json file is:
+
+```bash
+$ learnpack start
 ```
-> 💡 IMPORTANT: Ensure the following lines have the correct credentials:
-* $_DVWA[ 'db_user' ] = 'root';
-* $_DVWA[ 'db_password' ] = 'root_password'; 
-* $_DVWA[ 'db_database' ] = 'dvwa';
+</how-to-start>
 
-- [ ] Configure the Database
-Log in to MariaDB and create the DVWA database
-```sh
-sudo mysql -u root -p 
-CREATE DATABASE dvwa; 
-EXIT;
-```
-- [ ] Adjust Permissions
-```sh
-sudo chown -R www-data:www-data /var/www/html/DVWA/
-sudo chmod -R 755 /var/www/html/DVWA/
-```
-- [ ] Open a browser in your VM and go to http://localhost/DVWA/setup.php
-- [ ] Review the setup and click "Create / Reset Database".
+<!-- hide -->
+## Contributors
 
+Thanks goes to these wonderful people ([emoji key](https://github.com/kentcdodds/all-contributors#emoji-key)):
 
-### Step 3: Conduct the SQL Injection Attack.
-- [ ] Open a browser in the VM and go to http://localhost/DVWA.
-- [ ] Log in to DVWA:
-```
-*Username: admin
-*Password: password
-```
-- [ ] Set the Security Level
-Go to the "DVWA Security" tab and select the "Low" security level to facilitate exploitation.
+1. [Arnaldo Perez (arnaloperez)](https://github.com/arnaloperez) contribution: (build-tutorial) ✅, (documentation) 📖
+  
+2. [Alejandro Sanchez (alesanchezr)](https://github.com/alesanchezr),  contribution: (bug reports) 🐛
 
-- [ ] Execute the SQL Injection
-Go to the "SQL Injection" section in DVWA
-Enter a simple SQL injection attack in the provided "User ID" field, for example:
-```sh
-1' OR '1'='1
-```
-Click "Submit" and observe how DVWA processes the injection and displays the database results.
-> 💡 NOTE: You should see a list of all users extracted from the database, indicating a successful SQL injection.
+3. [Lorena Gubaira (lorenagubaira)](https://github.com/lorenagubaira), contribution: (bug reports) 🐛, contribution: (editor), (translation) 🌎
 
-![vulnerability](https://github.com/breatheco-de/incident-report-for-sql-injection-exercise-project/blob/main/assets/vulnerability.png?raw=true)
+This project follows the [all-contributors](https://github.com/kentcdodds/all-contributors) specification. Contributions of any kind are welcome!
 
-
-### Step 4: Incident Report.
-
-- [ ] Follow the Report Structure
-  * Report Title
-  * Introduction
-  * Incident Description
-  * Reproduction Process
-  * Incident Impact
-  * Recommendations
-  * Conclusion
-
-> 💡 NOTE: Incident reports according to ISO 27001 standards do not specifically require the inclusion of images unless they are necessary to illustrate critical points or specific technical details of the incident. However, in most cases, reports often include screenshots, charts, or diagrams only if they are relevant to support the explanation of the incident or to demonstrate how the vulnerability exploitation was carried out.
-
-[Download an example of an incident report](https://github.com/breatheco-de/incident-report-for-sql-injection-exercise-project/blob/main/assets/incident_ISO27001_report.pdf?raw=true)
-
-## 📝 Delivery
-
-* At the root of the forked project, upload the report in `.pdf` format with the name `incident-report.pdf`
+This and many other exercises are built by students as part of the 4Geeks Academy [Coding Bootcamp](https://4geeksacademy.com/us/coding-bootcamp) by [Alejandro Sánchez](https://twitter.com/alesanchezr) and many other contributors. Find out more about our [Full Stack Developer Course](https://4geeksacademy.com/us/coding-bootcamps/part-time-full-stack-developer), and  [Data Science Bootcamp](https://4geeksacademy.com/us/coding-bootcamps/datascience-machine-learning).You can alse deepdive in the world of cybersecurity with our [Cybersecurity Bootcamp](https://4geeksacademy.com/us/coding-bootcamps/cybersecurity)
+<!-- endhide -->
